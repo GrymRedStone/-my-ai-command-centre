@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d"><title>My AI Command Centre</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">✦</span><div><b>AI Command Centre</b><small>YOUR PERSONAL HQ</small></div></div>
+  <nav>
+    <button class="nav active" data-view="home">⌂ <span>Overview</span></button>
+    <button class="nav" data-view="projects">▦ <span>Projects</span></button>
+    <button class="nav" data-view="models">◈ <span>AI models</span></button>
+    <button class="nav" data-view="automations">⟳ <span>Automations</span></button>
+    <button class="nav" data-view="resources">⌘ <span>Open-source tools</span></button>
+    <button class="nav" data-view="settings">⚙ <span>Settings & backup</span></button>
+  </nav>
+  <div class="side-note"><span class="dot"></span> Local-first starter<br><small>Your data stays in this browser for now.</small></div>
+</aside>
+<main>
+<header><button id="menu" class="mobile-menu">☰</button><div><small id="eyebrow">PERSONAL WORKSPACE</small><h1 id="page-title">Overview</h1></div><div class="header-right"><span class="status"><i></i> Starter workspace</span></div></header>
+<section id="home" class="view active">
+  <div class="welcome"><div><p class="eyebrow">WELCOME TO YOUR HQ</p><h2>One place to think<br> <em>build, and automate.</em></h2><p class="muted">Your free-first workspace for AI, projects and ideas. Connect real providers only when you're ready.</p><button class="primary" data-go="projects">Open my projects →</button></div><div class="orb">✦</div></div>
+  <div class="stats"><article><small>ACTIVE PROJECTS</small><b id="project-count">0</b><span>Ideas you're working on</span></article><article><small>MODEL CONNECTIONS</small><b>0</b><span>Not connected yet</span></article><article><small>AUTOMATIONS</small><b>0</b><span>Ready to configure</span></article></div>
+  <div class="section-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Quick actions</h2></div></div>
+  <div class="tiles"><button class="tile" data-go="projects"><b>＋</b><strong>New project</strong><span>Capture an idea or business</span></button><button class="tile" data-go="models"><b>◈</b><strong>Connect an AI model</strong><span>See local and cloud options</span></button><button class="tile" data-go="automations"><b>⟳</b><strong>Plan an automation</strong><span>Turn repeat work into workflows</span></button></div>
+  <div class="notice"><b>First milestone</b><p>Publish this dashboard for free with GitHub Pages. Then we can add secure cloud functions and real AI connections without exposing secret API keys in the browser.</p></div>
+</section>
+<section id="projects" class="view">
+ <div class="section-head"><div><p class="eyebrow">YOUR IDEAS, ORGANISED</p><h2>Projects</h2><p class="muted">Add projects and keep notes and tasks together.</p></div><button id="add-project" class="primary">＋ New project</button></div>
+ <div id="project-list" class="project-list"></div>
+ <div id="project-empty" class="empty">No projects yet. Add your first idea above.</div>
+</section>
+<section id="models" class="view">
+ <p class="eyebrow">MODEL CONNECTIONS</p><h2>Choose your AI brains</h2><p class="muted">This starter doesn't pretend an AI is connected. Cloud APIs usually require separate accounts and may cost money.</p>
+ <div class="model-grid">
+  <article class="model"><div class="model-icon">🦙</div><h3>Ollama</h3><p>Run open models on your own PC. Free per prompt, but needs compatible hardware and the PC online.</p><a href="https://ollama.com/download" target="_blank" rel="noopener">Get Ollama ↗</a><span class="pill">LOCAL · NOT CONNECTED</span></article>
+  <article class="model"><div class="model-icon">✳</div><h3>Claude</h3><p>Anthropic models via their official API. API access is separate from a Claude chat subscription.</p><a href="https://console.anthropic.com/" target="_blank" rel="noopener">Anthropic Console ↗</a><span class="pill">API · BILLING MAY APPLY</span></article>
+  <article class="model"><div class="model-icon">◎</div><h3>OpenAI</h3><p>Connect an OpenAI API project separately from ChatGPT. Usage may be billed independently.</p><a href="https://platform.openai.com/" target="_blank" rel="noopener">OpenAI Platform ↗</a><span class="pill">API · BILLING MAY APPLY</span></article>
+  <article class="model"><div class="model-icon">⌘</div><h3>OpenRouter</h3><p>One API interface to multiple providers. Some models have free availability, subject to limits and change.</p><a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter ↗</a><span class="pill">CHECK MODEL PRICING</span></article>
+ </div>
+ <div class="notice"><b>Security rule</b><p>Never paste API keys into this static website or commit them to GitHub. We'll add a server-side secrets vault only when a backend is configured.</p></div>
+</section>
+<section id="automations" class="view">
+ <p class="eyebrow">WORKFLOW STUDIO</p><h2>Automations</h2><p class="muted">Plan the workflows you'd like to automate. Actual execution requires a connected service.</p>
+ <div class="automation-list">
+  <article><div><b>📨 Inbox sorting</b><p>Separate important messages from promotions and newsletters.</p></div><span class="pill">NOT CONNECTED</span></article>
+  <article><div><b>🗂 Document organiser</b><p>Sort files, extract key details and track important documents.</p></div><span class="pill">NOT CONNECTED</span></article>
+  <article><div><b>📣 Business content pipeline</b><p>Turn a business idea into draft posts and a content calendar.</p></div><span class="pill">NOT CONNECTED</span></article>
+  <article><div><b>🔁 n8n workflows</b><p>Self-host n8n for visual automations. Cloud hosting and some integrations may have costs.</p><a href="https://n8n.io/" target="_blank" rel="noopener">Explore n8n ↗</a></div><span class="pill">PLANNED</span></article>
+ </div>
+ <form id="automation-form" class="inline-form"><input id="automation-name" placeholder="Name a workflow you want..." required><button class="primary">Save idea</button></form><ul id="automation-ideas" class="simple-list"></ul>
+</section>
+<section id="resources" class="view">
+ <p class="eyebrow">OPEN-SOURCE TOOLBOX</p><h2>Build without builder credits</h2><div class="resource-grid">
+  <article><h3>GitHub</h3><p>Own the source code and publish a static site using GitHub Pages.</p><a href="https://github.com/" target="_blank" rel="noopener">Open GitHub ↗</a></article>
+  <article><h3>Cloudflare</h3><p>Optional later: edge functions and secure server-side integrations on a free tier.</p><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Create account ↗</a></article>
+  <article><h3>Supabase</h3><p>Optional later: database and authentication. Free tier has limits and inactivity rules.</p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase ↗</a></article>
+  <article><h3>Open WebUI</h3><p>Self-host a model interface alongside Ollama on a PC or server.</p><a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">GitHub project ↗</a></article>
+  <article><h3>n8n</h3><p>Visual workflow automation, self-hosted for personal use subject to its licence.</p><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">GitHub project ↗</a></article>
+  <article><h3>Ollama</h3><p>Run open models locally instead of paying per API request.</p><a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">GitHub project ↗</a></article>
+ </div>
+</section>
+<section id="settings" class="view">
+ <p class="eyebrow">YOUR DATA</p><h2>Settings & backup</h2><div class="notice"><b>Current storage</b><p>Projects and workflow ideas are stored in this browser on this device. They are not yet synced between your phone and PC.</p></div>
+ <div class="settings-actions"><button id="export" class="primary">Export backup (.json)</button><label class="secondary upload">Import backup<input id="import" type="file" accept="application/json" hidden></label><button id="clear" class="danger">Clear local data</button></div>
+ <p class="muted small">Don't store passwords, private keys, or sensitive personal information here. Export a backup before clearing browser data.</p>
+</section>
+<footer>MY AI COMMAND CENTRE · FREE-FIRST · OPEN SOURCE FRIENDLY</footer>
+</main>
+<dialog id="project-dialog"><form method="dialog" id="project-form"><div class="dialog-head"><h2>New project</h2><button class="icon-btn" value="cancel">×</button></div><label>Project name<input id="new-name" required maxlength="70" placeholder="e.g. Clutter Junky"></label><label>What is it about?<textarea id="new-description" rows="3" placeholder="A short description..."></textarea></label><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button id="save-project" class="primary" value="default">Create project</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
